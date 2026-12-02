@@ -50,7 +50,7 @@ section{padding:80px 0}.tag{color:#497e5d;font-size:12px;letter-spacing:2.4px;fo
 <main id="contenuto">
 <div class="hero" id="inizio"><div class="wrap"><div><div class="eyebrow">Bari · Municipio 1 · Progetto partecipativo</div><h1>Le radici di una città <em>che si prende cura.</em></h1><p>Alberi, luoghi, persone e memorie si incontrano. Radici Comuni promuove educazione ambientale e partecipazione alla cura del verde urbano nei quartieri del Municipio 1 di Bari.</p><a class="cta" href="#mappa">Esplora la Mappa delle Radici ↗</a></div><div class="hero-graphic" aria-hidden="true"><span>✳</span></div></div></div>
 <section id="progetto"><div class="wrap"><span class="tag">Il progetto</span><h2 class="section-heading">Una comunità cresce insieme al verde</h2><p class="section-intro">Radici Comuni è un percorso promosso da <strong>Scuola sul Mare di Agostino Marangolo APS</strong> nel territorio del Municipio 1 di Bari. La cura degli alberi diventa occasione di conoscenza, collaborazione e memoria condivisa.</p><div class="grid"><article class="tile"><span class="symbol" aria-hidden="true">🌱</span><h3>Verde urbano</h3><p>Piantumazioni e attenzione alle piante, al suolo, all'acqua e alla biodiversità.</p></article><article class="tile"><span class="symbol" aria-hidden="true">🤝</span><h3>Custodi attivi</h3><p>Incontri, laboratori e percorsi per coinvolgere cittadini, famiglie e scuole.</p></article><article class="tile"><span class="symbol" aria-hidden="true">🗺️</span><h3>Memoria dei luoghi</h3><p>Una mappa partecipativa per raccontare gli spazi verdi attraverso testimonianze e materiali multimediali.</p></article></div></div></section>
-<section class="map-section" id="mappa"><div class="wrap"><span class="tag">Esplora il territorio</span><h2 class="section-heading">La Mappa delle Radici</h2><p class="section-intro">Un atlante digitale in costruzione: luoghi del verde, storie e attività potranno essere documentati e collegati ai quartieri. Per ora è presente una scheda dimostrativa, da validare.</p><div class="map-layout"><aside class="sidebar"><label for="search">Cerca un luogo</label><input id="search" type="search" placeholder="Cerca quartiere o luogo…"><label for="quartiere">Quartiere</label><select id="quartiere"><option value="">Tutti i quartieri</option></select><label for="tipo">Tipologia</label><select id="tipo"><option value="">Tutte le tipologie</option><option value="verde">Aree verdi</option><option value="memoria">Memorie</option><option value="attivita">Attività</option></select><div id="count" aria-live="polite" class="muted">Caricamento luoghi…</div><div id="results"></div></aside><div class="map-wrap"><div id="map" role="application" aria-label="Mappa interattiva dei luoghi di Radici Comuni"></div></div></div><p class="notice">Base cartografica © OpenStreetMap contributors. Posizioni e contenuti dimostrativi non costituiscono rilievi ufficiali. Il progetto non documenta interventi come realizzati prima della verifica.</p><div class="detail" id="detail" aria-live="polite"><strong>Seleziona un luogo</strong><p>Usa la mappa o le schede per leggere i dettagli.</p></div>
+<section class="map-section" id="mappa"><div class="wrap"><span class="tag">Esplora il territorio</span><h2 class="section-heading">La Mappa delle Radici</h2><p class="section-intro">Un atlante digitale in costruzione: luoghi del verde, storie e attività potranno essere documentati e collegati ai quartieri. Per ora è presente una scheda dimostrativa, da validare.</p><div class="map-layout"><aside class="sidebar"><label for="search">Cerca un luogo</label><input id="search" type="search" placeholder="Cerca quartiere o luogo…"><label for="quartiere">Quartiere</label><select id="quartiere"><option value="">Tutti i quartieri</option></select><label for="tipo">Tipologia</label><select id="tipo"><option value="">Tutte le tipologie</option><option value="verde">Aree verdi</option><option value="memoria">Memorie</option><option value="attivita">Attività</option></select><div id="count" aria-live="polite" class="muted">Caricamento luoghi…</div><div id="results"></div></aside><div class="map-wrap"><div id="map" role="application" aria-label="Mappa interattiva dei luoghi di Radici Comuni"></div></div></div><p class="notice">Seleziona un quartiere per spostare e ingrandire automaticamente la mappa; scegli “Tutti i quartieri” per tornare alla panoramica. I centri visualizzati sono indicativi, non confini ufficiali.</p><p class="notice">Base cartografica © OpenStreetMap contributors. Posizioni e contenuti dimostrativi non costituiscono rilievi ufficiali. Il progetto non documenta interventi come realizzati prima della verifica.</p><div class="detail" id="detail" aria-live="polite"><strong>Seleziona un luogo</strong><p>Usa la mappa o le schede per leggere i dettagli.</p></div>
 <div class="render-intro" id="rendering-santanna"><div><span class="tag">Sant'Anna · Via Mimmo Conenna</span><h3 class="section-heading" style="font-size:clamp(25px,3vw,34px);margin-bottom:8px">Il verde che immaginiamo</h3><p class="section-intro" style="margin-bottom:0">Quattro simulazioni fotografiche dell'area dopo la piantumazione: due viste dal lato mare verso gli edifici e due dal lato terra verso il mare.</p></div></div>
 <div class="render-grid" aria-label="Quattro rendering del progetto di piantumazione a Sant'Anna">
 <figure class="render-card"><div class="render-photo"><img loading="lazy" decoding="async" src="assets/rendering/santanna-verso-edifici-01.webp" alt="Simulazione progettuale Sant'Anna: giovani alberi mediterranei e aiuole fiorite, vista verso gli edifici residenziali" onerror="this.closest('.render-card').classList.add('is-missing')"><div class="render-missing">Immagine in preparazione per la pubblicazione</div></div><figcaption><strong>Vista verso gli edifici · 1</strong>Prospettiva dal lato mare · Rendering illustrativo</figcaption></figure>
@@ -67,10 +67,35 @@ section{padding:80px 0}.tag{color:#497e5d;font-size:12px;letter-spacing:2.4px;fo
 <script>
 'use strict';
 const quartiers=['Murat','San Nicola','Madonnella','Japigia','Libertà','Torre a Mare','San Giorgio',"Sant'Anna"];
+// Centri di orientamento indicativi: non rappresentano confini amministrativi né siti di piantumazione.
+const districtViews={
+ 'Murat':{center:[41.1222,16.8732],zoom:15},
+ 'San Nicola':{center:[41.1287,16.8695],zoom:15},
+ 'Madonnella':{center:[41.1177,16.8835],zoom:15},
+ 'Japigia':{center:[41.1021,16.8897],zoom:14},
+ 'Libertà':{center:[41.1250,16.8565],zoom:15},
+ 'Torre a Mare':{center:[41.0775,17.0016],zoom:14},
+ 'San Giorgio':{center:[41.0870,16.9520],zoom:14},
+ "Sant'Anna":{center:[41.10376,16.93410],zoom:15}
+};
+const wholeCity={center:[41.112,16.917],zoom:12};
 const locations=[{id:'RAD-DEMO-001',title:'Area verde di via Mimmo Conenna',quartiere:"Sant'Anna",type:'verde',lat:41.1037564,lng:16.9341011,status:'Scheda dimostrativa · intervento previsto',description:"Nell'area del quartiere Sant'Anna il progetto prevede la messa a dimora di circa 80 esemplari tra alberi, arbusti e piante fiorite. Questa è una simulazione informativa, non la documentazione di un intervento già eseguito.",species:['Carrubo','Cipresso','Fragno','Roverella','Ginepro',"Pino d'Aleppo",'Pino domestico','Alloro','Rosmarino','Cisto','Rosa canina','Mirto','Alaterno','Lantana camara','Ciclamino']}];
 const $=id=>document.getElementById(id);const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));let map,markers=[];
 for(const q of quartiers){const opt=document.createElement('option');opt.value=q;opt.textContent=q;$('quartiere').append(opt)}
 function detail(loc){$('detail').innerHTML='<span class="tag">'+escapeHtml(loc.id)+' · prototipo</span><h3>'+escapeHtml(loc.title)+'</h3><p>'+escapeHtml(loc.quartiere)+' · '+escapeHtml(loc.status)+'</p><p>'+escapeHtml(loc.description)+'</p><h4>Specie previste</h4><div class="species">'+loc.species.map(x=>'<span>'+escapeHtml(x)+'</span>').join('')+'</div><p class="notice">Coordinate indicative da verificare sul campo. Fotografie e testimonianze non ancora validate. <a href="#rendering-santanna">Guarda le simulazioni progettuali</a>.</p>'}
+function focusDistrict(name){
+ if(!map)return;
+ const dest=districtViews[name]||wholeCity;
+ map.invalidateSize({pan:false});
+ map.flyTo(dest.center,dest.zoom,{animate:true,duration:1.15});
+}
+function onSearchChange(){
+ update();
+ const query=$('search').value.toLocaleLowerCase('it').trim();
+ if(!query)return;
+ const zoneHits=quartiers.filter(q=>q.toLocaleLowerCase('it').includes(query));
+ if(zoneHits.length===1 && !$('quartiere').value)focusDistrict(zoneHits[0]);
+}
 function update(){
  const term=$('search').value.toLocaleLowerCase('it').trim();
  const district=$('quartiere').value,cat=$('tipo').value;
@@ -94,6 +119,7 @@ function update(){
      $('quartiere').value=zone;
      $('search').value='';
      update();
+     focusDistrict(zone);
      $('detail').innerHTML='<span class="tag">Quartiere da documentare</span><h3>'+escapeHtml(zone)+'</h3><p>Il quartiere fa parte del territorio del progetto. Al momento non abbiamo schede approvate e coordinate verificate da mostrare sulla mappa.</p><p class="notice">La ricerca del quartiere non equivale alla localizzazione di un intervento già effettuato.</p>';
      $('detail').scrollIntoView({behavior:'smooth',block:'nearest'});
    };list.append(b);
@@ -112,6 +138,6 @@ function update(){
  }
 }
 if(typeof L==='undefined'){$('map').innerHTML='<div style="padding:30px">Mappa non disponibile: verifica la connessione internet.</div>'}else{map=L.map('map',{scrollWheelZoom:false}).setView([41.112,16.875],12);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);requestAnimationFrame(()=>map.invalidateSize({pan:false}));setTimeout(()=>map.invalidateSize({pan:false}),350);window.addEventListener('resize',()=>map.invalidateSize({pan:false}))}
-['search','quartiere','tipo'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',update));update();
+$('search').addEventListener('input',onSearchChange);$('quartiere').addEventListener('change',()=>{update();focusDistrict($('quartiere').value)});$('tipo').addEventListener('change',update);update();
 </script>
 </body></html>
