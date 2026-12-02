@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /
+# Prototipo in verifica; sostituire quando i contenuti saranno approvati per l'indicizzazione.
