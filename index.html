@@ -44,14 +44,31 @@ section{padding:80px 0}.tag{color:#497e5d;font-size:12px;letter-spacing:2.4px;fo
 .render-card figcaption strong{display:block;font-size:15px;color:#254631;margin-bottom:3px}
 .render-note{font-size:13px;color:#586b60;margin-top:15px}
 @media(max-width:670px){.render-grid{grid-template-columns:1fr}}
+
+/* Video conferenza stampa - incorporamento Facebook su richiesta del visitatore */
+.press-video-section{background:#f0f3ea}
+.press-video-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:46px}
+.press-video-copy .section-intro{margin-bottom:20px}
+.press-video-shell{max-width:430px;width:100%;margin:auto;border-radius:20px;background:#183c33;box-shadow:0 20px 55px #18352d25;padding:18px;color:#fff}
+.press-video-frame{width:100%;aspect-ratio:9/13;max-height:570px;border-radius:13px;background:radial-gradient(circle at 50% 35%,#427958,#14372e 64%);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;text-align:center}
+.press-video-placeholder{padding:25px;display:grid;justify-items:center;gap:17px}
+.press-video-illustration{font-size:64px;line-height:1;color:#c5e0bb}
+.press-video-placeholder strong{font-family:"Playfair Display",Georgia,serif;font-size:23px;line-height:1.2}
+.press-video-button{border:0;border-radius:50px;padding:12px 22px;background:#d7e8ce;color:#163f35;font-weight:700}
+.press-video-button:hover,.press-video-button:focus{background:#fff}
+.press-video-frame iframe{width:100%;height:100%;border:0;background:#fff}
+.press-video-note{font-size:12px;color:#e0e9df;margin:13px 3px 4px;line-height:1.5}
+.press-video-link{display:inline-flex;align-items:center;gap:6px;color:#2d684b;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:850px){.press-video-layout{grid-template-columns:1fr;gap:27px}}
 </style>
 </head>
 <body>
 <a class="skip" href="#contenuto">Vai al contenuto</a>
-<header><div class="wrap"><a class="brand" href="#inizio"><span class="mark" aria-hidden="true">✳</span><span><b>RADICI COMUNI</b><small>LA CITTÀ CHE SI PRENDE CURA</small></span></a><nav aria-label="Navigazione"><a href="#mappa">Mappa</a><a href="#progetto">Progetto</a><a href="#attivita">Attività</a><a href="#partecipa">Partecipa</a></nav></div></header>
+<header><div class="wrap"><a class="brand" href="#inizio"><span class="mark" aria-hidden="true">✳</span><span><b>RADICI COMUNI</b><small>LA CITTÀ CHE SI PRENDE CURA</small></span></a><nav aria-label="Navigazione"><a href="#mappa">Mappa</a><a href="#progetto">Progetto</a><a href="#conferenza-stampa">Video</a><a href="#attivita">Attività</a><a href="#partecipa">Partecipa</a></nav></div></header>
 <main id="contenuto">
 <div class="hero" id="inizio"><div class="wrap"><div><div class="eyebrow">Bari · Municipio 1 · Progetto partecipativo</div><h1>Le radici di una città <em>che si prende cura.</em></h1><p>Alberi, luoghi, persone e memorie si incontrano. Radici Comuni promuove educazione ambientale e partecipazione alla cura del verde urbano nei quartieri del Municipio 1 di Bari.</p><a class="cta" href="#mappa">Esplora la Mappa delle Radici ↗</a></div><div class="hero-graphic" aria-hidden="true"><span>✳</span></div></div></div>
 <section id="progetto"><div class="wrap"><span class="tag">Il progetto</span><h2 class="section-heading">Una comunità cresce insieme al verde</h2><p class="section-intro">Radici Comuni è un percorso promosso da <strong>Scuola sul Mare di Agostino Marangolo APS</strong> nel territorio del Municipio 1 di Bari. La cura degli alberi diventa occasione di conoscenza, collaborazione e memoria condivisa.</p><div class="grid"><article class="tile"><span class="symbol" aria-hidden="true">🌱</span><h3>Verde urbano</h3><p>Piantumazioni e attenzione alle piante, al suolo, all'acqua e alla biodiversità.</p></article><article class="tile"><span class="symbol" aria-hidden="true">🤝</span><h3>Custodi attivi</h3><p>Incontri, laboratori e percorsi per coinvolgere cittadini, famiglie e scuole.</p></article><article class="tile"><span class="symbol" aria-hidden="true">🗺️</span><h3>Memoria dei luoghi</h3><p>Una mappa partecipativa per raccontare gli spazi verdi attraverso testimonianze e materiali multimediali.</p></article></div></div></section>
+<section class="press-video-section" id="conferenza-stampa" aria-labelledby="titolo-conferenza-stampa"><div class="wrap press-video-layout"><div class="press-video-copy"><span class="tag">Radici Comuni · Il progetto si presenta</span><h2 class="section-heading" id="titolo-conferenza-stampa">La conferenza stampa</h2><p class="section-intro">Rivedi il video pubblicato su Facebook dedicato alla conferenza stampa di <em>Radici Comuni – La città che si prende cura</em>.</p><p>Un contributo audiovisivo per seguire la presentazione pubblica del progetto e conoscere il percorso di partecipazione e cura del territorio.</p><p><a class="press-video-link" href="https://www.facebook.com/reel/1971637386893602" target="_blank" rel="noopener noreferrer">Guarda il Reel originale su Facebook ↗</a></p><p class="notice">Il contenuto è ospitato da Facebook. La riproduzione incorporata dipende dalla disponibilità pubblica del video, dalle impostazioni di Meta e dalle preferenze del browser.</p></div><div class="press-video-shell"><div class="press-video-frame" id="facebook-video-frame"><div class="press-video-placeholder"><span class="press-video-illustration" aria-hidden="true">▶</span><strong>La conferenza stampa<br>di Radici Comuni</strong><button type="button" class="press-video-button" id="load-facebook-video">Guarda il video</button></div></div><p class="press-video-note">Il lettore Facebook viene caricato soltanto dopo il tuo clic: Facebook potrebbe utilizzare cookie e raccogliere dati secondo le proprie condizioni. Se il video non compare, usa il link al Reel originale.</p></div></div></section>
 <section class="map-section" id="mappa"><div class="wrap"><span class="tag">Esplora il territorio</span><h2 class="section-heading">La Mappa delle Radici</h2><p class="section-intro">Un atlante digitale in costruzione: luoghi del verde, storie e attività potranno essere documentati e collegati ai quartieri. Per ora è presente una scheda dimostrativa, da validare.</p><div class="map-layout"><aside class="sidebar"><label for="search">Cerca un luogo</label><input id="search" type="search" placeholder="Cerca quartiere o luogo…"><label for="quartiere">Quartiere</label><select id="quartiere"><option value="">Tutti i quartieri</option></select><label for="tipo">Tipologia</label><select id="tipo"><option value="">Tutte le tipologie</option><option value="verde">Aree verdi</option><option value="memoria">Memorie</option><option value="attivita">Attività</option></select><div id="count" aria-live="polite" class="muted">Caricamento luoghi…</div><div id="results"></div></aside><div class="map-wrap"><div id="map" role="application" aria-label="Mappa interattiva dei luoghi di Radici Comuni"></div></div></div><p class="notice">Seleziona un quartiere per spostare e ingrandire automaticamente la mappa; scegli “Tutti i quartieri” per tornare alla panoramica. I centri visualizzati sono indicativi, non confini ufficiali.</p><p class="notice">Base cartografica © OpenStreetMap contributors. Posizioni e contenuti dimostrativi non costituiscono rilievi ufficiali. Il progetto non documenta interventi come realizzati prima della verifica.</p><div class="detail" id="detail" aria-live="polite"><strong>Seleziona un luogo</strong><p>Usa la mappa o le schede per leggere i dettagli.</p></div>
 <div class="render-intro" id="rendering-santanna"><div><span class="tag">Sant'Anna · Via Mimmo Conenna</span><h3 class="section-heading" style="font-size:clamp(25px,3vw,34px);margin-bottom:8px">Il verde che immaginiamo</h3><p class="section-intro" style="margin-bottom:0">Quattro simulazioni fotografiche dell'area dopo la piantumazione: due viste dal lato mare verso gli edifici e due dal lato terra verso il mare.</p></div></div>
 <div class="render-grid" aria-label="Quattro rendering del progetto di piantumazione a Sant'Anna">
@@ -68,6 +85,22 @@ section{padding:80px 0}.tag{color:#497e5d;font-size:12px;letter-spacing:2.4px;fo
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
 'use strict';
+const fbVideoUrl='https://www.facebook.com/reel/1971637386893602';
+function loadFacebookVideo(){
+ const box=document.getElementById('facebook-video-frame');
+ const btn=document.getElementById('load-facebook-video');
+ if(!box||!btn)return;
+ btn.disabled=true;
+ const iframe=document.createElement('iframe');
+ iframe.title='Video della conferenza stampa di Radici Comuni su Facebook';
+ iframe.loading='lazy';
+ iframe.allow='encrypted-media; picture-in-picture; web-share; fullscreen';
+ iframe.allowFullscreen=true;
+ iframe.referrerPolicy='strict-origin-when-cross-origin';
+ iframe.src='https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(fbVideoUrl)+'&show_text=false&width=400';
+ box.replaceChildren(iframe);
+}
+document.getElementById('load-facebook-video')?.addEventListener('click',loadFacebookVideo);
 const quartiers=['Murat','San Nicola','Madonnella','Japigia','Libertà','Torre a Mare','San Giorgio',"Sant'Anna"];
 // Centri di orientamento indicativi: non rappresentano confini amministrativi né siti di piantumazione.
 const districtViews={
