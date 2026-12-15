@@ -101,7 +101,7 @@ function loadFacebookVideo(){
  box.replaceChildren(iframe);
 }
 document.getElementById('load-facebook-video')?.addEventListener('click',loadFacebookVideo);
-const quartiers=['Murat','San Nicola','Madonnella','Japigia','Libertà','Torre a Mare','San Giorgio',"Sant'Anna"];
+const quartiers=['Murat','San Nicola','Madonnella','Japigia','Libertà','San Giorgio-Torre a Mare',"Sant'Anna"];
 // Centri di orientamento indicativi: non rappresentano confini amministrativi né siti di piantumazione.
 const districtViews={
  'Murat':{center:[41.1222,16.8732],zoom:15},
@@ -109,8 +109,7 @@ const districtViews={
  'Madonnella':{center:[41.1177,16.8835],zoom:15},
  'Japigia':{center:[41.1021,16.8897],zoom:14},
  'Libertà':{center:[41.1250,16.8565],zoom:15},
- 'Torre a Mare':{center:[41.0775,17.0016],zoom:14},
- 'San Giorgio':{center:[41.0870,16.9520],zoom:14},
+ 'San Giorgio-Torre a Mare':{center:[41.0822,16.9768],zoom:13,bounds:[[41.0738,16.9450],[41.0925,17.0090]]},
  "Sant'Anna":{center:[41.10376,16.93410],zoom:15}
 };
 const wholeCity={center:[41.112,16.917],zoom:12};
@@ -122,7 +121,8 @@ function focusDistrict(name){
  if(!map)return;
  const dest=districtViews[name]||wholeCity;
  map.invalidateSize({pan:false});
- map.flyTo(dest.center,dest.zoom,{animate:true,duration:1.15});
+ if(dest.bounds){map.flyToBounds(dest.bounds,{padding:[28,28],maxZoom:14,duration:1.15});}
+ else{map.flyTo(dest.center,dest.zoom,{animate:true,duration:1.15});}
 }
 function onSearchChange(){
  update();
